@@ -6,3 +6,5 @@ ventana.geometry("400x220")  # Ancho de 400 y alto de 220 píxeles
 ventana.resizable(False, False)  # Permitir cambiar el ancho, no el alto
 
 ventana.mainloop()  # Atender clics y redibujados hasta cerrar
+
+print(" hola hoola hola")

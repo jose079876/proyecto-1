@@ -1,15 +1,21 @@
-import tkinter as tlgit push
-form tlgit import ttk
+ventana = tk.Tk()  # Instanciar ventana principal
+ventana.title("Saludo interactivo")
+ventana.geometry("360x180")
 
-ventana = tk.Tk()  # ventana principal
-ventana.title("formulario con grid")
-marco = ttk.Frame(ventana,)
 
-ttk.Label(marco, text="Correo:").grid(row=0, column=0, padx=5, pady=6)  # Etiqueta para el correo
+def saludar():  # Función invocada cuando se hace clic
+    nombre = entrada.get().strip()  # Leer y quitar espacios extremos
+    if not nombre:  # Comprobar que exista un nombre
+        messagebox.showwarning("Dato requerido", "Ingrese su nombre")  # Mostrar mensaje de advertencia
+        return  # Detener el procesamiento si está vacío
+        messagebox.showinfo("Saludo", f"¡Hola, {nombre}!")  # Mostrar mensaje de saludo
 
-correo = ttk.Entry(marco, width=28)  # Capturar correo
-correo.grid(row=0, column=1, padx=5, pady=6)  # Empaquetar el campo de entrada
 
-ttk.Button(marco, text="Aceptar").grid(row=1, column=1, sticky="e")  # Botón de aceptar
+ttk.Label(ventana, text="Nombre:").pack(pady=(16, 4))  # Etiqueta para el campo de entrada
 
-ventana.mainloop()
+entrada = ttk.Entry(ventana)  # Campo de una línea
+entrada.pack(padx=20, fill="x")  # Empaquetar con relleno horizontal y margen lateral
+
+ttk.Button(ventana, text="Saludar", command=saludar).pack(pady=12)  # Botón que invoca la función saludar al hacer clic
+
+ventana.mainloop()  # Ejecutar interfaz

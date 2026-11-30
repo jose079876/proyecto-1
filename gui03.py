@@ -1,7 +1,7 @@
-import tkinter as tl
-form tkinter import ttk
+import tkinter as tlgit push
+form tlgit import ttk
 
-ventana = tk.tk() # ventana principal
+ventana = tk.Tk()  # ventana principal
 ventana.title("formulario con grid")
 marco = ttk.Frame(ventana,)
 
